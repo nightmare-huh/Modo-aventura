@@ -197,7 +197,7 @@ protected:
         if (g_official) {
             auto level = GameLevelManager::get()->getMainLevel(g_playing, false);
             CCDirector::get()->replaceScene(
-                CCTransitionFade::create(.5f, PlayLayer::scene(level, false, false)));
+                CCTransitionFade::create(.5f, PlayLayer::scene(level, false)));
         } else {
             auto search = GJSearchObject::create(SearchType::Search, std::to_string(g_playing));
             CCDirector::get()->pushScene(
