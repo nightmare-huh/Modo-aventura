@@ -1,0 +1,11 @@
+{
+    "geode": "6.2.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "version": "v1.0.0",
+    "id": "nightmare.modo-aventura",
+    "name": "Modo Aventura",
+    "developer": "nightmare",
+    "description": "Mapa de mundos con niveles encadenados y monedas."
+}
