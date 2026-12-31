@@ -150,10 +150,26 @@ protected:
             auto json = res.json();
             if (!res.ok() || json.isErr()) return notify("No se pudo leer la lista");
             auto root = json.unwrap();
-            auto parsed = matjson::parse(root["files"]["niveles.json"]["content"].asString().unwrapOr(""));
-            if (parsed.isErr()) return notify("niveles.json esta mal escrito");
-            auto data = parsed.unwrap();
+
+            std::string name, text;
+            for (auto& file : root["files"]) {
+                name = file["filename"].asString().unwrapOr("");
+                text = file["content"].asString().unwrapOr("");
+                if (name == "niveles.json") break;
+            }
+            if (name.empty()) return notify("El ID del Gist no es correcto");
+
+            auto data = matjson::Value::object();
+            auto parsed = matjson::parse(text);
+            bool good = parsed.isOk();
+            if (good) data = parsed.unwrap();
+            if (!data.isObject()) {
+                good = false;
+                data = matjson::Value::object();
+            }
+
             if (id == 0) {
+                if (!good) return notify("Lista mal escrita: usa Agregar para repararla");
                 g_online = data;
                 this->rebuild();
                 return;
@@ -169,7 +185,7 @@ protected:
             data.set(KEYS[world], list);
 
             auto file = matjson::makeObject({{"content", data.dump()}});
-            auto files = matjson::makeObject({{"niveles.json", file}});
+            auto files = matjson::makeObject({{name, file}});
             auto req = request();
             req.bodyJSON(matjson::makeObject({{"files", files}}));
             m_save.spawn(req.send("PATCH", url), [this, data](web::WebResponse res) {
