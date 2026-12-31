@@ -4,9 +4,9 @@
         "android": "2.2091"
     },
     "version": "v1.1.0",
-    "id": "tunombre.modo-aventura",
+    "id": "nightmare.modo-aventura",
     "name": "Modo Aventura",
-    "developer": "TuNombre",
+    "developer": "nightmare",
     "description": "Mapa de mundos con niveles encadenados y monedas.",
     "settings": {
         "token": {
